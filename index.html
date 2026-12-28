@@ -544,6 +544,23 @@
     .timer-stage.is-low { border-color: rgba(240, 138, 112, .28); }
     .timer-stage.is-expired { border-color: rgba(240, 138, 112, .3); background: rgba(60, 24, 22, .28); }
 
+    /* ---------- 문항 그림 ---------- */
+    .question-media {
+      margin: 0 auto clamp(12px, 1.6vw, 18px);
+      width: fit-content;
+      max-width: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(247, 244, 238, .16);
+      background: rgba(12, 18, 31, .5);
+      box-shadow: 0 18px 44px rgba(4, 9, 18, .34), inset 0 1px 0 rgba(255, 255, 255, .06);
+    }
+    .question-image { display: block; width: auto; height: clamp(150px, 30vh, 340px); max-width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .question-media.result .question-image { height: clamp(100px, 19vh, 210px); }
+    .question-hero { display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 1.6vw, 20px); margin-bottom: clamp(14px, 1.8vw, 22px); }
+    .question-hero.has-media { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+    .question-hero .timer-stage, .question-hero .question-media { margin: 0; }
+
     /* ---------- 운영자 선택지 카드 ---------- */
     .options-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(12px, 1.6vw, 22px); align-items: stretch; margin-bottom: clamp(14px, 1.8vw, 22px); }
     .option-card {
@@ -595,17 +612,25 @@
     .result-body { display: flex; flex-direction: column; }
     .result-question { font-family: var(--font-display); font-weight: 800; font-size: clamp(20px, 2.5vw, 36px); line-height: 1.33; letter-spacing: -.03em; color: var(--ivory); text-align: center; margin: 0 auto clamp(14px, 1.8vw, 22px); max-width: 1060px; word-break: keep-all; text-wrap: balance; }
     .ratio-block { margin-bottom: clamp(16px, 2vw, 24px); }
-    .ratio-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 10px; }
-    .ratio-side { display: flex; align-items: baseline; gap: 8px; line-height: 1; }
-    .ratio-side.b { justify-content: flex-end; }
-    .ratio-letter { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-size: 18px; font-weight: 900; color: #fff; flex: 0 0 auto; align-self: center; }
-    .ratio-side.a .ratio-letter { background: var(--coral); }
-    .ratio-side.b .ratio-letter { background: var(--teal); }
-    .ratio-pct { font-family: var(--font-body); font-weight: 900; font-size: clamp(38px, 4.8vw, 72px); letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
-    .ratio-side.a .ratio-pct { color: #F4937D; }
-    .ratio-side.b .ratio-pct { color: #7FC8EC; }
-    .ratio-count { font-size: clamp(13px, 1.3vw, 18px); font-weight: 800; color: rgba(247, 244, 238, .7); white-space: nowrap; }
-    .ratio-bar { position: relative; display: flex; width: 100%; height: clamp(24px, 3.5vw, 44px); border-radius: 999px; overflow: hidden; background: rgba(247, 244, 238, .08); border: 1px solid rgba(247, 244, 238, .12); box-shadow: inset 0 2px 8px rgba(3, 8, 16, .25); }
+    .ratio-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); margin-bottom: 12px; }
+    .ratio-card {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 14px;
+      padding: clamp(12px, 1.3vw, 18px) clamp(14px, 1.5vw, 20px);
+      border-radius: 20px; border: 1px solid var(--line); border-top: 3px solid var(--accent);
+      background: linear-gradient(155deg, rgba(38, 51, 78, .64), rgba(22, 31, 50, .6));
+      box-shadow: 0 14px 36px rgba(4, 8, 16, .2);
+    }
+    .ratio-card.a { --accent: var(--coral); --pct-color: #F4937D; }
+    .ratio-card.b { --accent: var(--teal); --pct-color: #7FC8EC; }
+    .ratio-option { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+    .ratio-dot { flex: 0 0 auto; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); margin-top: .5em; }
+    .ratio-card.a .ratio-dot { box-shadow: 0 0 0 4px rgba(224, 109, 83, .2); }
+    .ratio-card.b .ratio-dot { box-shadow: 0 0 0 4px rgba(47, 122, 166, .24); }
+    .ratio-option-text { font-size: clamp(17px, 1.7vw, 27px); font-weight: 800; line-height: 1.36; letter-spacing: -.025em; color: var(--ivory); word-break: keep-all; }
+    .ratio-figure { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; line-height: 1; white-space: nowrap; }
+    .ratio-pct { font-family: var(--font-body); font-weight: 900; font-size: clamp(32px, 3.6vw, 60px); letter-spacing: -.055em; font-variant-numeric: tabular-nums; color: var(--pct-color); }
+    .ratio-count { font-size: clamp(12px, 1.1vw, 17px); font-weight: 800; color: rgba(247, 244, 238, .72); }
+    .ratio-bar { position: relative; display: flex; width: 100%; height: clamp(22px, 3vw, 38px); border-radius: 999px; overflow: hidden; background: rgba(247, 244, 238, .08); border: 1px solid rgba(247, 244, 238, .12); box-shadow: inset 0 2px 8px rgba(3, 8, 16, .25); }
     .ratio-fill { height: 100%; min-width: 0; width: var(--ratio-width, 0%); animation: barGrow .85s cubic-bezier(.2, .78, .2, 1) both; }
     .ratio-fill.a { background: linear-gradient(180deg, #ED8168, var(--coral)); }
     .ratio-fill.b { background: linear-gradient(180deg, #3E93C1, var(--teal)); }
@@ -615,12 +640,14 @@
     .voter-panel { border-radius: 22px; padding: clamp(14px, 1.8vw, 22px); border: 1px solid var(--line); background: linear-gradient(155deg, rgba(38, 51, 78, .64), rgba(22, 31, 50, .58)); box-shadow: 0 14px 36px rgba(4, 8, 16, .2); }
     .voter-panel.a { border-top: 3px solid var(--coral); }
     .voter-panel.b { border-top: 3px solid var(--teal); }
-    .voter-head { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; }
-    .choice-dot { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 16px; color: #fff; flex: 0 0 auto; }
-    .voter-panel.a .choice-dot { background: var(--coral); }
-    .voter-panel.b .choice-dot { background: var(--teal); }
-    .voter-title { font-size: 14.5px; font-weight: 800; color: var(--ivory); line-height: 1.3; }
-    .voter-count { margin-left: auto; font-size: 13px; font-weight: 900; color: var(--gold-bright); white-space: nowrap; }
+    .voter-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+    .voter-dot { flex: 0 0 auto; width: 12px; height: 12px; border-radius: 50%; margin-top: .42em; }
+    .voter-panel.a .voter-dot { background: var(--coral); box-shadow: 0 0 0 4px rgba(224, 109, 83, .2); }
+    .voter-panel.b .voter-dot { background: var(--teal); box-shadow: 0 0 0 4px rgba(47, 122, 166, .24); }
+    .voter-title-wrap { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .voter-title { font-size: clamp(15.5px, 1.5vw, 21px); font-weight: 800; color: var(--ivory); line-height: 1.38; letter-spacing: -.02em; word-break: keep-all; }
+    .voter-sub { font-size: 11px; font-weight: 800; letter-spacing: .04em; color: rgba(247, 244, 238, .48); }
+    .voter-count { margin-left: auto; padding-left: 8px; font-size: 13px; font-weight: 900; color: var(--gold-bright); white-space: nowrap; flex: 0 0 auto; }
     .voter-empty { font-size: 13px; color: rgba(247, 244, 238, .5); padding: 4px 0 2px; }
     .nonvoter-row { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; padding: 10px 14px; border-radius: 16px; border: 1px dashed rgba(247, 244, 238, .15); background: rgba(247, 244, 238, .025); margin-bottom: 6px; }
     .nonvoter-label { font-size: 11.5px; font-weight: 800; letter-spacing: .04em; color: rgba(247, 244, 238, .55); white-space: nowrap; }
@@ -722,6 +749,8 @@
     .player-main .question-head { gap: 10px; margin-bottom: 12px; }
     .player-main .question-meta { gap: 8px; }
     .player-main .question-title { font-size: clamp(23px, 5.6vw, 36px); line-height: 1.3; }
+    .player-question-view .question-media { width: 100%; margin: 0 0 10px; border-radius: 16px; }
+    .player-question-view .question-image { width: 100%; height: auto; max-height: clamp(126px, 20vh, 180px); object-fit: cover; }
     .player-timer { width: 100%; justify-content: flex-start; margin-bottom: 14px; padding: 12px 16px; border-radius: 20px; gap: 14px; }
     .player-timer .timer-info { flex: 1; }
     .player-timer .timer-message { max-width: none; font-size: 11.5px; }
@@ -801,10 +830,15 @@
     .player-result .question-title { font-size: clamp(19px, 4.5vw, 27px); line-height: 1.34; }
     .player-result .question-meta { margin-bottom: 2px; }
     .player-result .ratio-block { margin-bottom: 16px; }
-    .player-result .ratio-pct { font-size: clamp(34px, 9vw, 52px); }
-    .player-result .ratio-letter { width: 30px; height: 30px; font-size: 16px; }
+    .player-result .ratio-cards { grid-template-columns: 1fr; gap: 9px; margin-bottom: 10px; }
+    .player-result .ratio-card { grid-template-columns: 1fr; gap: 6px; padding: 12px 14px 13px; border-radius: 16px; }
+    .player-result .ratio-option-text { font-size: 17px; }
+    .player-result .ratio-figure { flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 8px; }
+    .player-result .ratio-pct { font-size: 30px; }
+    .player-result .ratio-bar { height: 20px; }
     .player-result .voter-columns { grid-template-columns: 1fr; gap: 10px; }
     .player-result .voter-panel { padding: 14px 14px 16px; }
+    .player-result .voter-title { font-size: 16px; }
     .player-result .nonvoter-row { margin-top: 2px; }
 
     /* ---------- 엔딩 ---------- */
@@ -834,13 +868,15 @@
     .summary-qno { font-size: 11px; font-weight: 900; letter-spacing: .08em; color: #9A6A1E; padding-top: 5px; white-space: nowrap; }
     .summary-body { min-width: 0; display: flex; flex-direction: column; gap: 7px; }
     .summary-q { font-size: 13px; font-weight: 800; color: #4A5263; line-height: 1.45; word-break: keep-all; }
-    .summary-choice { display: flex; gap: 8px; align-items: flex-start; }
-    .summary-choice-badge { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 14px; font-weight: 900; line-height: 1; }
-    .summary-choice-badge.a { background: var(--coral); }
-    .summary-choice-badge.b { background: var(--teal); }
-    .summary-choice-text { font-size: 14.5px; font-weight: 800; line-height: 1.45; word-break: keep-all; }
-    .summary-choice-text.a { color: #A33C25; }
-    .summary-choice-text.b { color: #1E5D82; }
+    .summary-choice { display: flex; gap: 10px; align-items: flex-start; padding: 9px 12px; border-radius: 13px; background: rgba(27, 35, 51, .045); }
+    .summary-choice.a { background: rgba(224, 109, 83, .1); }
+    .summary-choice.b { background: rgba(47, 122, 166, .1); }
+    .summary-choice-dot { flex: 0 0 auto; width: 11px; height: 11px; border-radius: 50%; margin-top: .48em; }
+    .summary-choice.a .summary-choice-dot { background: var(--coral); }
+    .summary-choice.b .summary-choice-dot { background: var(--teal); }
+    .summary-choice-text { font-size: clamp(17px, 4.8vw, 20px); font-weight: 800; line-height: 1.42; letter-spacing: -.015em; word-break: keep-all; }
+    .summary-choice-text.a { color: #8F3220; }
+    .summary-choice-text.b { color: #1B587D; }
     .summary-empty { font-size: 14px; color: #5A6375; line-height: 1.65; }
     .finish-thanks { font-family: var(--font-display); font-size: clamp(17px, 2.2vw, 23px); font-weight: 700; color: var(--gold-bright); line-height: 1.5; word-break: keep-all; }
     .finish-summary-grid { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; text-align: left; }
@@ -853,9 +889,15 @@
     .mini-ratio .a { background: var(--coral); width: var(--w, 0%); }
     .mini-ratio .b { background: var(--teal); width: var(--w, 0%); }
     .mini-ratio.is-empty .a, .mini-ratio.is-empty .b { width: 50%; background: rgba(247, 244, 238, .12); }
-    .result-summary-counts { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; font-weight: 800; }
-    .result-summary-counts .a { color: #F4937D; }
-    .result-summary-counts .b { color: #7FC8EC; }
+    .finish-options { display: flex; flex-direction: column; gap: 6px; }
+    .finish-option-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 7px; align-items: start; font-size: 13px; font-weight: 800; line-height: 1.42; }
+    .finish-option-dot { width: 9px; height: 9px; border-radius: 50%; margin-top: .45em; }
+    .finish-option-row.a .finish-option-dot { background: var(--coral); }
+    .finish-option-row.b .finish-option-dot { background: var(--teal); }
+    .finish-option-text { color: rgba(247, 244, 238, .88); word-break: keep-all; }
+    .finish-option-stat { white-space: nowrap; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .finish-option-row.a .finish-option-stat { color: #F4937D; }
+    .finish-option-row.b .finish-option-stat { color: #7FC8EC; }
 
     /* ---------- 오버레이 / 모달 ---------- */
     .overlay {
@@ -971,6 +1013,11 @@
     .editor-options-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .editor-options-row .editor-field:first-child textarea { border-left: 4px solid var(--coral); }
     .editor-options-row .editor-field:last-child textarea { border-left: 4px solid var(--teal); }
+    .editor-image-row { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+    .editor-image-field { flex: 1 1 220px; }
+    .editor-field input.image-input { width: 100%; min-height: 40px; border-radius: 11px; border: 1.5px solid rgba(27, 35, 51, .15); background: #fff; padding: 0 11px; font-family: inherit; font-size: 13px; color: var(--ink); outline: none; transition: border-color .15s, box-shadow .15s; }
+    .editor-field input.image-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 163, 75, .15); }
+    .editor-image-preview { height: 62px; width: auto; max-width: 140px; object-fit: cover; border-radius: 10px; border: 1px solid rgba(27, 35, 51, .14); background: #EFE9DD; }
     .editor-check { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 800; color: #434C5E; cursor: pointer; user-select: none; align-self: flex-start; padding: 2px 0; }
     .editor-check input { width: 20px; height: 20px; accent-color: #1F7B67; cursor: pointer; margin: 0; }
     .editor-empty { text-align: center; padding: 34px 12px; color: #5E6675; font-size: 13.5px; line-height: 1.65; }
@@ -1023,6 +1070,8 @@
     @media (max-width: 760px) {
       .options-grid { grid-template-columns: 1fr; }
       .option-card { min-height: 0; border-radius: 8px 20px 20px 8px; }
+      .ratio-cards { grid-template-columns: 1fr; }
+      .player-result .ratio-cards { grid-template-columns: 1fr; }
       .join-grid { grid-template-columns: auto minmax(0, 1fr); }
       .qr-frame { width: 136px; }
       .cover-actions { grid-template-columns: 1fr; }
@@ -1064,10 +1113,12 @@
       .choice-badge { width: 42px; height: 42px; font-size: 21px; }
       .choice-btn .choice-text { font-size: 18px; }
       .choice-check { width: 25px; height: 25px; font-size: 15px; }
+      .player-main .question-head { gap: 8px; margin-bottom: 8px; }
+      .player-question-view .question-media { margin-bottom: 8px; }
+      .player-timer { margin-bottom: 10px; }
+      .choice-list { gap: 10px; margin-bottom: 8px; }
       .finish-summary.ivory-panel { padding: 18px 16px; }
       .verse-card { padding: 20px 18px 22px; }
-      .ratio-side { gap: 6px; }
-      .ratio-letter { width: 28px; height: 28px; font-size: 15px; }
       .host-controls .action-row .btn { min-height: 40px; padding: 0 13px; font-size: 12.5px; }
     }
     @media (max-width: 380px) {
@@ -1077,6 +1128,26 @@
       .cover-title { font-size: 34px; }
       .cover-actions .btn { font-size: 14px; padding: 0 14px; }
       .host-controls .action-row { gap: 6px; }
+    }
+    /* 720p·768p·800p 프로젝터/노트북 높이에서도 그림·결과·버튼이 한 화면에 들어오도록 높이만 조밀하게 */
+    @media (max-height: 820px) and (min-width: 761px) {
+      .question-head { gap: 8px; margin-bottom: 10px; }
+      .question-stage .question-title { font-size: clamp(26px, 3.4vw, 50px); }
+      .question-hero { margin-bottom: 10px; }
+      .question-hero .question-image { height: clamp(120px, 20vh, 240px); }
+      .question-media.result .question-image { height: clamp(110px, 17vh, 160px); }
+      .options-grid { margin-bottom: 12px; }
+      .host-controls { margin-top: 10px; }
+      .result-question { margin-bottom: 8px; font-size: clamp(20px, 2.2vw, 30px); }
+      .ratio-block { margin-bottom: 10px; }
+      .ratio-cards { margin-bottom: 8px; }
+      .ratio-card { padding: 8px 14px; border-radius: 16px; }
+      .ratio-pct { font-size: 34px; }
+      .ratio-bar { height: 24px; }
+      .voter-panel { padding: 10px 14px; }
+      .voter-head { margin-bottom: 8px; }
+      .nonvoter-row { padding: 7px 12px; margin-bottom: 4px; }
+      .host-stage-footer { margin-top: 10px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
@@ -1156,6 +1227,27 @@
         return titleParts().eyebrow || 'CHAPTER 2026';
       }
 
+      // 확정 7문항의 기본 일러스트 (assets/q*.jpg). 빈칸 Q3·Q6·Q9에는 그림이 없어요.
+      const DEFAULT_QUESTION_IMAGES = {
+        q1: 'assets/q1.jpg',
+        q2: 'assets/q2.jpg',
+        q4: 'assets/q4.jpg',
+        q5: 'assets/q5.jpg',
+        q7: 'assets/q7.jpg',
+        q8: 'assets/q8.jpg',
+        q10: 'assets/q10.jpg'
+      };
+
+      // 그림 경로는 이 사이트 안의 상대 경로(assets/q1.jpg) 또는 http(s) 주소만 허용해요.
+      function normalizeImageSrc(raw) {
+        const s = String(raw != null ? raw : '').trim();
+        if (!s) return '';
+        if (/^https?:\/\//i.test(s)) return s;
+        if (/^[a-z][a-z0-9+.-]*:/i.test(s)) return '';
+        if (s.startsWith('//') || s.startsWith('\\')) return '';
+        return s;
+      }
+
       function defaultQuestions() {
         return [
           {
@@ -1163,6 +1255,7 @@
             question: '예배 시작 5분 지각이다..!',
             a: '모든 사람의 시선을 받으며 맨 앞자리에 앉기',
             b: '맨 뒷자리에서 예배 내내 서 있기',
+            image: 'assets/q1.jpg',
             included: true, blankHint: ''
           },
           {
@@ -1170,14 +1263,16 @@
             question: '예배 중 졸음이 쏟아진다!',
             a: '흔들리지 않는 경건한 자세로 조용히 눈을 감는다',
             b: '어떻게든 잠을 깨우려고 허벅지 찌르며 몸부림친다',
+            image: 'assets/q2.jpg',
             included: true, blankHint: ''
           },
-          { id: 'q3', question: '', a: '', b: '', included: false, blankHint: '빈칸 ① · 3팀 일상·단톡방 에피소드' },
+          { id: 'q3', question: '', a: '', b: '', image: '', included: false, blankHint: '빈칸 ① · 3팀 일상·단톡방 에피소드' },
           {
             id: 'q4',
             question: '예배 중 전교인 시선이 내게 쏠린 순간!',
             a: '폭풍 오열 중이라 얼굴이 완전히 무너진 채 중계 화면에 잡히기',
             b: '기도 시간에 눈 뜨고 다른 사람 쳐다보는 화면 잡히기',
+            image: 'assets/q4.jpg',
             included: true, blankHint: ''
           },
           {
@@ -1185,14 +1280,16 @@
             question: '매주 예배 봉사, 둘 중 하나만 꼭 해야 한다면?',
             a: '매주 예배 30분 일찍 와서 웃으며 영혼들 반겨주기',
             b: '매주 예배 끝나고 30분 더 남아서 영혼들 배웅해 주기',
+            image: 'assets/q5.jpg',
             included: true, blankHint: ''
           },
-          { id: 'q6', question: '', a: '', b: '', included: false, blankHint: '빈칸 ② · 3팀 MT·수련회 에피소드' },
+          { id: 'q6', question: '', a: '', b: '', image: '', included: false, blankHint: '빈칸 ② · 3팀 MT·수련회 에피소드' },
           {
             id: 'q7',
             question: '교회에서 가장 아찔한 순간, 하나만 겪어야 한다면?',
             a: '연합예배 헌금송 하다가 마지막 하이라이트에서 삑사리 나기',
             b: '맨 앞줄에서 열정적으로 찬양하는데 알고 보니 나 혼자만 일어나 있기',
+            image: 'assets/q7.jpg',
             included: true, blankHint: ''
           },
           {
@@ -1200,14 +1297,16 @@
             question: '다음 주 예배, 갑자기 내게 이런 카톡이 온다면?',
             a: '"이번 주 대예배 대표기도 부탁드립니다 🙏"',
             b: '"이번 주 대학부 찬양인도 부탁드립니다 🎤"',
+            image: 'assets/q8.jpg',
             included: true, blankHint: ''
           },
-          { id: 'q9', question: '', a: '', b: '', included: false, blankHint: '빈칸 ③ · 2026 마지막 챕터 추억/흑역사' },
+          { id: 'q9', question: '', a: '', b: '', image: '', included: false, blankHint: '빈칸 ③ · 2026 마지막 챕터 추억/흑역사' },
           {
             id: 'q10',
             question: '[2027년 첫 페이지] 새해에 단 하나의 능력만 적을 수 있다면?',
             a: "누구와 붙여놔도 10분 만에 절친 되는 '만렙 친화력'",
             b: "지각·결석 0번, 1년 내내 주일 아침 1등으로 오는 '강철 갓생력'",
+            image: 'assets/q10.jpg',
             included: true, blankHint: ''
           }
         ];
@@ -1474,14 +1573,21 @@
             .sort((a, b) => (Number(a) || 0) - (Number(b) || 0))
             .map(k => raw[k]);
         }
-        return arr.filter(Boolean).map((q, i) => ({
-          id: (typeof q.id === 'string' && q.id) ? q.id : 'item_' + i,
-          question: typeof q.question === 'string' ? q.question : String(q.question != null ? q.question : ''),
-          a: typeof q.a === 'string' ? q.a : String(q.a != null ? q.a : ''),
-          b: typeof q.b === 'string' ? q.b : String(q.b != null ? q.b : ''),
-          included: q.included === undefined ? true : !!q.included,
-          blankHint: typeof q.blankHint === 'string' ? q.blankHint : ''
-        }));
+        return arr.filter(Boolean).map((q, i) => {
+          const id = (typeof q.id === 'string' && q.id) ? q.id : 'item_' + i;
+          // 예전에 저장된 문항(image 값 없음)은 확정 7문항 기본 그림을 자동으로 붙여 줘요.
+          // 운영자가 문항 편집에서 그림 경로를 지우면 빈 문자열('')이 저장되어 그림 없이 표시돼요.
+          const hasImageField = q.image !== undefined && q.image !== null;
+          return {
+            id: id,
+            question: typeof q.question === 'string' ? q.question : String(q.question != null ? q.question : ''),
+            a: typeof q.a === 'string' ? q.a : String(q.a != null ? q.a : ''),
+            b: typeof q.b === 'string' ? q.b : String(q.b != null ? q.b : ''),
+            image: hasImageField ? normalizeImageSrc(q.image) : (DEFAULT_QUESTION_IMAGES[id] || ''),
+            included: q.included === undefined ? true : !!q.included,
+            blankHint: typeof q.blankHint === 'string' ? q.blankHint : ''
+          };
+        });
       }
 
       function cloneQuestions(list) {
@@ -1490,6 +1596,7 @@
           question: String(q.question != null ? q.question : ''),
           a: String(q.a != null ? q.a : ''),
           b: String(q.b != null ? q.b : ''),
+          image: normalizeImageSrc(q.image),
           included: !!q.included,
           blankHint: String(q.blankHint != null ? q.blankHint : '')
         }));
@@ -1502,6 +1609,7 @@
             question: String(q.question != null ? q.question : '').trim(),
             a: String(q.a != null ? q.a : '').trim(),
             b: String(q.b != null ? q.b : '').trim(),
+            image: normalizeImageSrc(q.image),
             included: !!q.included,
             blankHint: String(q.blankHint != null ? q.blankHint : '')
           };
@@ -2062,6 +2170,32 @@
         taB.value = q.b;
         taB.addEventListener('input', () => handleEditorInput(q.id, 'b', taB.value));
 
+        // 문항 그림 경로(선택): 사이트 안의 상대 경로 또는 http(s) 주소. 비우면 그림 없이 텍스트만 보여요.
+        const imageInput = h('input', {
+          type: 'text', class: 'image-input', maxLength: 300, inputMode: 'url', autocomplete: 'off',
+          placeholder: 'assets/q1.jpg — 비우면 그림 없음',
+          attrs: { 'aria-label': '그림 경로' }
+        });
+        imageInput.value = q.image || '';
+        const imagePreview = h('img', { class: 'editor-image-preview', alt: '' });
+        imagePreview.hidden = true;
+        imagePreview.addEventListener('error', () => { imagePreview.hidden = true; });
+        const syncImagePreview = () => {
+          const src = normalizeImageSrc(imageInput.value);
+          if (src) {
+            if (imagePreview.getAttribute('src') !== src) imagePreview.src = src;
+            imagePreview.hidden = false;
+          } else {
+            imagePreview.removeAttribute('src');
+            imagePreview.hidden = true;
+          }
+        };
+        imageInput.addEventListener('input', () => {
+          handleEditorInput(q.id, 'image', imageInput.value);
+          syncImagePreview();
+        });
+        syncImagePreview();
+
         includeCb.addEventListener('change', () => {
           const idx = editor.draft.findIndex(item => item.id === q.id);
           if (idx < 0) { includeCb.checked = false; return; }
@@ -2094,10 +2228,17 @@
             h('label', { class: 'editor-field' }, h('span', {}, '선택지 A'), taA),
             h('label', { class: 'editor-field' }, h('span', {}, '선택지 B'), taB)
           ),
+          h('div', { class: 'editor-image-row' },
+            h('label', { class: 'editor-field editor-image-field' },
+              h('span', {}, '그림 경로 (선택 · 비우면 그림 없음)'),
+              imageInput
+            ),
+            imagePreview
+          ),
           h('label', { class: 'editor-check' }, includeCb, h('span', {}, '게임에 포함'))
         );
 
-        editor.rows.set(q.id, { row: row, badges: badges, includeCb: includeCb });
+        editor.rows.set(q.id, { row: row, badges: badges, includeCb: includeCb, imagePreview: imagePreview });
         updateEditorRowMeta(q.id);
         return row;
       }
@@ -2151,7 +2292,7 @@
 
       function editorAddQuestion() {
         const id = 'custom_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
-        editor.draft.push({ id: id, question: '', a: '', b: '', included: false, blankHint: '' });
+        editor.draft.push({ id: id, question: '', a: '', b: '', image: '', included: false, blankHint: '' });
         renderEditor();
         const ref = editor.rows.get(id);
         if (ref) {
@@ -3124,6 +3265,22 @@
         );
       }
 
+      // 문항 그림: image 값이 없으면 아무것도 그리지 않아요(깨진 이미지 아이콘 방지).
+      function buildQuestionImage(q, variant) {
+        const src = normalizeImageSrc(q && q.image);
+        if (!src) return null;
+        const fig = h('figure', { class: 'question-media ' + (variant || '') },
+          h('img', {
+            class: 'question-image', src: src,
+            alt: (q.question ? q.question + ' ' : '') + '질문을 그린 일러스트',
+            decoding: 'async'
+          })
+        );
+        const img = fig.querySelector('img');
+        img.addEventListener('error', () => { fig.remove(); }, { once: true });
+        return fig;
+      }
+
       function buildHostOptionCard(letter, text) {
         return h('article', { class: 'option-card ' + letter.toLowerCase() },
           h('div', { class: 'option-badge', attrs: { 'aria-hidden': 'true' } }, letter),
@@ -3134,29 +3291,42 @@
         );
       }
 
-      function buildRatioBlock(stats) {
+      // 결과 비율: A/B 글자 대신 실제 선택지 문구를 크게 보여 주고, 작은 색 점으로만 구분해요.
+      function buildRatioBlock(stats, q) {
         const hasVotes = stats.totalVotes > 0;
         const pctA = hasVotes ? stats.percentA : 0;
         const pctB = hasVotes ? stats.percentB : 0;
         const widthA = hasVotes ? (pctA + '%') : '50%';
         const widthB = hasVotes ? (pctB + '%') : '50%';
         const emptyCls = hasVotes ? '' : ' is-empty';
+        const optA = (q && q.a) ? q.a : '';
+        const optB = (q && q.b) ? q.b : '';
         return h('div', { class: 'ratio-block' },
-          h('div', { class: 'ratio-top' },
-            h('div', { class: 'ratio-side a' },
-              h('span', { class: 'ratio-letter', attrs: { 'aria-hidden': 'true' } }, 'A'),
-              h('span', { class: 'ratio-pct' }, pctA + '%'),
-              h('span', { class: 'ratio-count' }, stats.aCount + '명')
+          h('div', { class: 'ratio-cards' },
+            h('div', { class: 'ratio-card a' },
+              h('div', { class: 'ratio-option' },
+                h('span', { class: 'ratio-dot', attrs: { 'aria-hidden': 'true' } }),
+                h('p', { class: 'ratio-option-text' }, optA)
+              ),
+              h('div', { class: 'ratio-figure' },
+                h('span', { class: 'ratio-pct' }, pctA + '%'),
+                h('span', { class: 'ratio-count' }, stats.aCount + '명')
+              )
             ),
-            h('div', { class: 'ratio-side b' },
-              h('span', { class: 'ratio-count' }, stats.bCount + '명'),
-              h('span', { class: 'ratio-pct' }, pctB + '%'),
-              h('span', { class: 'ratio-letter', attrs: { 'aria-hidden': 'true' } }, 'B')
+            h('div', { class: 'ratio-card b' },
+              h('div', { class: 'ratio-option' },
+                h('span', { class: 'ratio-dot', attrs: { 'aria-hidden': 'true' } }),
+                h('p', { class: 'ratio-option-text' }, optB)
+              ),
+              h('div', { class: 'ratio-figure' },
+                h('span', { class: 'ratio-pct' }, pctB + '%'),
+                h('span', { class: 'ratio-count' }, stats.bCount + '명')
+              )
             )
           ),
           h('div', {
             class: 'ratio-bar',
-            attrs: { role: 'img', 'aria-label': 'A ' + pctA + '%, B ' + pctB + '%' }
+            attrs: { role: 'img', 'aria-label': optA + ' ' + pctA + '%, ' + optB + ' ' + pctB + '%' }
           },
             h('div', { class: 'ratio-fill a' + emptyCls, style: { '--ratio-width': widthA } }),
             h('div', { class: 'ratio-fill b' + emptyCls, style: { '--ratio-width': widthB } })
@@ -3164,13 +3334,16 @@
         );
       }
 
-      function buildVoterPanel(choice, voters, highlightId) {
+      function buildVoterPanel(choice, optionText, voters, highlightId) {
         const letter = choice.toLowerCase();
         const items = (voters || []).map(v => ({ id: v.pid, name: v.name }));
         return h('section', { class: 'voter-panel ' + letter },
           h('header', { class: 'voter-head' },
-            h('span', { class: 'choice-dot', attrs: { 'aria-hidden': 'true' } }, choice),
-            h('h3', { class: 'voter-title' }, choice + '를 고른 사람'),
+            h('span', { class: 'voter-dot', attrs: { 'aria-hidden': 'true' } }),
+            h('div', { class: 'voter-title-wrap' },
+              h('h3', { class: 'voter-title' }, optionText),
+              h('span', { class: 'voter-sub' }, '이쪽을 고른 사람')
+            ),
             h('span', { class: 'voter-count' }, (voters || []).length + '명')
           ),
           items.length
@@ -3200,10 +3373,11 @@
         const highlightId = (mode === 'player' && identity) ? identity.id : null;
         return h('div', { class: 'result-body' },
           h('header', { class: 'question-head' }, meta, h('h1', { class: 'result-question' }, q.question)),
-          buildRatioBlock(stats),
+          buildQuestionImage(q, 'result'),
+          buildRatioBlock(stats, q),
           h('div', { class: 'voter-columns' },
-            buildVoterPanel('A', stats.aVoters, highlightId),
-            buildVoterPanel('B', stats.bVoters, highlightId)
+            buildVoterPanel('A', q.a, stats.aVoters, highlightId),
+            buildVoterPanel('B', q.b, stats.bVoters, highlightId)
           ),
           buildNonVoterRow(stats)
         );
@@ -3409,9 +3583,13 @@
           )
         );
 
+        const questionMedia = buildQuestionImage(q, 'host');
         return h('section', { class: 'stage question-stage' },
           buildQuestionHeader(qs, st, q),
-          timerPanel,
+          h('div', { class: 'question-hero' + (questionMedia ? ' has-media' : '') },
+            questionMedia,
+            timerPanel
+          ),
           h('div', { class: 'options-grid', attrs: { 'aria-label': '이번 질문의 두 선택지' } },
             buildHostOptionCard('A', q.a),
             buildHostOptionCard('B', q.b)
@@ -3456,6 +3634,11 @@
           const hasVotes = stats.totalVotes > 0;
           const pctA = hasVotes ? stats.percentA : 0;
           const pctB = hasVotes ? stats.percentB : 0;
+          const finishRow = (letter, text, pct, count) => h('div', { class: 'finish-option-row ' + letter.toLowerCase() },
+            h('span', { class: 'finish-option-dot', attrs: { 'aria-hidden': 'true' } }),
+            h('span', { class: 'finish-option-text' }, text),
+            h('span', { class: 'finish-option-stat' }, hasVotes ? (pct + '% · ' + count + '명') : (count + '명'))
+          );
           return h('article', { class: 'result-summary-card' },
             h('div', { class: 'result-summary-head' },
               h('span', { class: 'result-summary-qno' }, 'Q.' + pad2(slot + 1)),
@@ -3466,9 +3649,9 @@
               h('span', { class: 'a', style: { '--w': hasVotes ? pctA + '%' : '50%' } }),
               h('span', { class: 'b', style: { '--w': hasVotes ? pctB + '%' : '50%' } })
             ),
-            h('div', { class: 'result-summary-counts' },
-              h('span', { class: 'a' }, 'A ' + pctA + '% · ' + stats.aCount + '명'),
-              h('span', { class: 'b' }, 'B ' + pctB + '% · ' + stats.bCount + '명')
+            h('div', { class: 'finish-options' },
+              finishRow('A', q.a, pctA, stats.aCount),
+              finishRow('B', q.b, pctB, stats.bCount)
             )
           );
         });
@@ -3690,6 +3873,7 @@
 
         return h('section', { class: 'player-question-view' },
           buildQuestionHeader(qs, st, q),
+          buildQuestionImage(q, 'player'),
           timerPanel,
           h('div', { class: 'choice-list', attrs: { role: 'group', 'aria-label': '선택지' } },
             makeChoice('A', q.a),
@@ -3731,8 +3915,8 @@
             h('span', { class: 'summary-qno' }, 'Q.' + pad2(item.slot + 1)),
             h('div', { class: 'summary-body' },
               h('p', { class: 'summary-q' }, item.q.question),
-              h('div', { class: 'summary-choice' },
-                h('span', { class: 'summary-choice-badge ' + letter.toLowerCase(), attrs: { 'aria-hidden': 'true' } }, letter),
+              h('div', { class: 'summary-choice ' + letter.toLowerCase() },
+                h('span', { class: 'summary-choice-dot', attrs: { 'aria-hidden': 'true' } }),
                 h('span', { class: 'summary-choice-text ' + letter.toLowerCase() }, chosenText)
               )
             )

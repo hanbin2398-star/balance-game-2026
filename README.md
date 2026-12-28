@@ -31,16 +31,19 @@ HTML/CSS/JS 정적 파일 하나(`index.html`)와 Firebase Realtime Database만�
 
 ## 주요 기능
 
-- **참여자 화면**(375px 휴대폰 최적화): 닉네임 입장(중복·공백 방지, 1~12자), 새로고침 자동 재접속, 대기실 닉네임 칩, 큰 A/B 선택 버튼, 타이머 안에 선택 변경, 결과 화면 선택자 명단, 개인 선택 요약
-- **운영자 화면**(빔프로젝터·1280px 이상 최적화): 단계 표시, QR·링크 공유, 실시간 입장 현황, 문항별 타이머(5/10/15/20/30초), 투표 수만 보여 주는 스포일러 없는 진행 화면, 결과 비율 막대와 명단, 비투표자 표시, 종료 요약
-- **문항 편집**: 질문·A·B 수정, 추가, 삭제, 순서 이동, 포함/건너뛰기, `미입력` 배지, 자동 저장(모든 화면에 실시간 반영)
-- **안전한 렌더링**: 닉네임·문항 등 모든 사용자 입력은 `textContent`로만 표시해 HTML 주입(XSS)을 막아요.
+- **참여자 화면**(375px 휴대폰 최적화): 닉네임 입장(중복·공백 방지, 1~12자), 새로고침 자동 재접속, 대기실 닉네임 칩, 문항 일러스트, 큰 A/B 선택 버튼, 타이머 안에 선택 변경, 결과 화면 선택자 명단, 개인 선택 요약(고른 선택지 문구)
+- **운영자 화면**(빔프로젝터·1280px 이상 최적화): 단계 표시, QR·링크 공유, 실시간 입장 현황, 문항 일러스트, 문항별 타이머(5/10/15/20/30초), 투표 수만 보여 주는 스포일러 없는 진행 화면, 결과 비율 막대와 명단, 비투표자 표시, 종료 요약
+- **결과 화면**: A/B 글자 대신 실제 선택지 문구를 크게 표시(비율 카드·명단 헤더·종료 요약), 작은 색 점으로만 A(코랄)/B(블루)를 구분
+- **문항 그림**: 확정 7문항에 따뜻한 크림 톤 일러스트(`assets/q1.jpg`~`q10.jpg`)가 들어 있어 운영자 투표 중·결과 공개 화면과 참여자 투표 화면에 표시돼요. 빈칸 Q3·Q6·Q9처럼 `image` 값이 없는 문항은 그림 없이 텍스트만 보여요.
+- **문항 편집**: 질문·A·B 수정, 그림 경로(선택 — 비우면 그림 없음) 입력과 미리보기, 추가, 삭제, 순서 이동, 포함/건너뛰기, `미입력` 배지, 자동 저장(모든 화면에 실시간 반영)
+- **안전한 렌더링**: 닉네임·문항 등 모든 사용자 입력은 `textContent`로만 표시해 HTML 주입(XSS)을 막아요. 그림 경로는 사이트 안의 상대 경로 또는 http(s) 주소만 허용해요.
 - **체험 모드**: `config.js`의 Firebase 값이 비어 있으면 `localStorage` + `BroadcastChannel`로 같은 브라우저의 운영자 탭과 참여자 탭이 실시간처럼 동기화돼요.
 
 ## 파일 구성
 
 - `index.html` — 앱 전체(HTML + CSS + JavaScript, 외부 CDN: Firebase Compat SDK 10.14.1, Pretendard/Noto Serif KR 웹폰트, QR 이미지 API)
 - `config.js` — 행사 제목, 방 ID(`chapter2026`), 운영자 PIN, 기본 타이머, Firebase 설정
+- `assets/` — 확정 7문항 일러스트 `q1.jpg`, `q2.jpg`, `q4.jpg`, `q5.jpg`, `q7.jpg`, `q8.jpg`, `q10.jpg` (1280×720 JPEG, 글자 없음)
 - `SETUP_GUIDE.md` — 중학생도 따라 할 수 있는 Firebase Realtime Database 무료(Spark) 생성·보안 규칙·연결 가이드
 - `README.md` — 이 문서
 
@@ -65,7 +68,7 @@ HTML/CSS/JS 정적 파일 하나(`index.html`)와 Firebase Realtime Database만�
   - `state`: `{ phase, currentIndex, timerSec, endAt, updatedAt }`
   - `players/{playerId}`: `{ name, joinedAt }`
   - `votes/{questionIndex}/{playerId}`: `{ choice: 'A' | 'B', name, votedAt }`
-  - `questions`: 문항 배열
+  - `questions`: 문항 배열 (`id`, `question`, `a`, `b`, `image`, `included`, `blankHint` — `image`가 없는 예전 저장 문항은 id가 `q1`…`q10`이면 기본 일러스트를 자동으로 붙여요)
 - 타이머는 `endAt` 타임스탬프와 `.info/serverTimeOffset`을 함께 써서 기기 간 오차를 줄였어요.
 - 투표 저장은 Firebase 트랜잭션으로 `phase === 'voting'`이고 현재 타이머 회차일 때만 반영돼요.
 - 문항을 순서 이동·삭제해도 문항 `id` 기준으로 기존 투표를 함께 옮겨요.
