@@ -1227,7 +1227,7 @@
         return titleParts().eyebrow || 'CHAPTER 2026';
       }
 
-      // 확정 7문항의 기본 일러스트 (assets/q*.jpg). 빈칸 Q3·Q6·Q9에는 그림이 없어요.
+      // 확정 7문항의 기본 일러스트 (assets/q*.jpg).
       const DEFAULT_QUESTION_IMAGES = {
         q1: 'assets/q1.jpg',
         q2: 'assets/q2.jpg',
@@ -1266,7 +1266,6 @@
             image: 'assets/q2.jpg',
             included: true, blankHint: ''
           },
-          { id: 'q3', question: '', a: '', b: '', image: '', included: false, blankHint: '빈칸 ① · 3팀 일상·단톡방 에피소드' },
           {
             id: 'q4',
             question: '예배 중 전교인 시선이 내게 쏠린 순간!',
@@ -1283,7 +1282,6 @@
             image: 'assets/q5.jpg',
             included: true, blankHint: ''
           },
-          { id: 'q6', question: '', a: '', b: '', image: '', included: false, blankHint: '빈칸 ② · 3팀 MT·수련회 에피소드' },
           {
             id: 'q7',
             question: '교회에서 가장 아찔한 순간, 하나만 겪어야 한다면?',
@@ -1300,7 +1298,6 @@
             image: 'assets/q8.jpg',
             included: true, blankHint: ''
           },
-          { id: 'q9', question: '', a: '', b: '', image: '', included: false, blankHint: '빈칸 ③ · 2026 마지막 챕터 추억/흑역사' },
           {
             id: 'q10',
             question: '[2027년 첫 페이지] 새해에 단 하나의 능력만 적을 수 있다면?',
@@ -2275,7 +2272,7 @@
         const index = editor.draft.findIndex(q => q.id === id);
         if (index < 0) return;
         const q = editor.draft[index];
-        const label = q.question.trim() ? `Q${pad2(index + 1)} 「${escapeDisplayText(q.question.trim(), 28)}」` : `Q${pad2(index + 1)} (미입력 빈칸)`;
+        const label = q.question.trim() ? `Q${pad2(index + 1)} 「${escapeDisplayText(q.question.trim(), 28)}」` : `Q${pad2(index + 1)} (미입력 문항)`;
         const ok = await showConfirm({
           title: '문항 삭제',
           message: `${label} 문항을 삭제할까요? 삭제한 문항은 ‘기본 문항으로’를 눌러야 되돌아와요.`,
@@ -2307,7 +2304,7 @@
       async function editorResetQuestions() {
         const ok = await showConfirm({
           title: '기본 문항으로 되돌리기',
-          message: '문항을 처음 기본 10문항(Q3·Q6·Q9 빈칸 포함)으로 되돌릴까요? 직접 수정·추가한 문항 내용은 사라져요.',
+          message: '문항을 처음 기본 7문항(확정 7문항)으로 되돌릴까요? 직접 수정·추가한 문항 내용은 사라져요.',
           confirmLabel: '기본 문항으로', cancelLabel: '취소', danger: true
         });
         if (!ok) return;
@@ -2315,7 +2312,7 @@
         renderEditor();
         markEditorDirty();
         await flushEditorSave();
-        toast('기본 10문항으로 되돌렸어요.');
+        toast('기본 7문항으로 되돌렸어요.');
       }
 
       /* ============================================================
@@ -3032,7 +3029,7 @@
         const qs = appData.questions || [];
         const idxs = usableIndices(qs);
         if (!idxs.length) {
-          toast('사용할 문항이 없어요. 문항 편집에서 빈칸을 채우거나 문항을 포함해 주세요.', 'error');
+          toast('사용할 문항이 없어요. 문항 편집에서 문항을 추가하거나 포함해 주세요.', 'error');
           return;
         }
         const sec = cleanTimer(appData.state.timerSec) || cfg.defaultTimer;
@@ -3488,7 +3485,7 @@
         const metaChips = [
           h('span', { class: 'meta-chip' }, '사용할 문항 ' + idxs.length + '개')
         ];
-        if (incompleteCount > 0) metaChips.push(h('span', { class: 'meta-chip is-warn' }, '미입력 빈칸 ' + incompleteCount + '개'));
+        if (incompleteCount > 0) metaChips.push(h('span', { class: 'meta-chip is-warn' }, '미입력 문항 ' + incompleteCount + '개'));
         metaChips.push(h('span', { class: 'meta-chip' }, '참여자 ' + playerCount + '명'));
 
         const footerControls = [];
@@ -3503,11 +3500,11 @@
           ));
         } else {
           footerControls.push(h('div', { class: 'inline-warning' },
-            h('p', {}, '사용할 문항이 없어요. 문항 편집에서 빈칸 Q3·Q6·Q9를 채우거나 문항을 포함해 주세요.'),
+            h('p', {}, '사용할 문항이 없어요. 문항 편집에서 문항을 추가하거나 포함해 주세요.'),
             h('button', { type: 'button', class: 'btn btn-ink btn-sm', on: { click: openEditor } }, '문항 편집 열기')
           ));
         }
-        footerControls.push(h('p', { class: 'cover-note' }, '게임을 시작하면 이전 투표는 새로 받아요. 빈칸 Q3·Q6·Q9는 문항 편집에서 채우거나 건너뛸 수 있어요.'));
+        footerControls.push(h('p', { class: 'cover-note' }, '게임을 시작하면 이전 투표는 새로 받아요. 문항은 문항 편집에서 언제든지 고치거나 건너뛸 수 있어요.'));
 
         const cover = h('article', { class: 'book-cover' },
           h('div', { class: 'cover-top' },
