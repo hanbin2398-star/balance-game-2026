@@ -1248,6 +1248,15 @@
         return s;
       }
 
+      // 교회 사진 교체분이 브라우저 캐시에 가리지 않도록, 사이트 안 assets 경로에만 버전 쿼리를 붙여요.
+      // (DB에 저장된 image 값은 그대로 두고, 화면에 그릴 때만 붙입니다.)
+      const ASSET_CACHE_VERSION = 'church2';
+      function withAssetVersion(src) {
+        if (!src || !/^assets\//.test(src)) return src;
+        const sep = src.indexOf('?') >= 0 ? '&' : '?';
+        return src + sep + 'v=' + ASSET_CACHE_VERSION;
+      }
+
       function defaultQuestions() {
         return [
           {
@@ -2178,7 +2187,7 @@
         imagePreview.hidden = true;
         imagePreview.addEventListener('error', () => { imagePreview.hidden = true; });
         const syncImagePreview = () => {
-          const src = normalizeImageSrc(imageInput.value);
+          const src = withAssetVersion(normalizeImageSrc(imageInput.value));
           if (src) {
             if (imagePreview.getAttribute('src') !== src) imagePreview.src = src;
             imagePreview.hidden = false;
@@ -3264,7 +3273,7 @@
 
       // 문항 그림: image 값이 없으면 아무것도 그리지 않아요(깨진 이미지 아이콘 방지).
       function buildQuestionImage(q, variant) {
-        const src = normalizeImageSrc(q && q.image);
+        const src = withAssetVersion(normalizeImageSrc(q && q.image));
         if (!src) return null;
         const fig = h('figure', { class: 'question-media ' + (variant || '') },
           h('img', {
